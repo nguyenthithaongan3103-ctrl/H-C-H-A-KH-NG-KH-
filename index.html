@@ -67,6 +67,30 @@ table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;overfl
 @keyframes reveal{to{opacity:1;transform:none}}
 @media(max-width:760px){.deck{padding:10px 10px 8px}.topbar{padding-bottom:8px}.slide{border-radius:20px;padding:22px 18px}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:190px}.flask{width:150px}.orbit{width:220px;height:160px}.grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.footer{padding-top:8px}.dots{display:none}.crossword{grid-template-columns:repeat(8,31px)}.crossword input{width:31px;height:31px}}
 @media(max-height:650px){.slide{padding:18px 28px}.hero-art{min-height:180px}.flask{width:180px}.card{padding:12px}.card .emoji{margin-bottom:5px}}
+
+/* Responsive fix: prevent horizontal overflow on narrow screens (including 390px). */
+html,body{max-width:100%;overflow-x:hidden}
+.deck,.topbar,.stage,.slide,.footer{width:100%;min-width:0;max-width:100%}
+.slide{overflow-x:hidden;overflow-y:auto}
+.slide *{min-width:0}
+.slide p,.slide h1,.slide h2,.slide h3,.slide td,.slide th{overflow-wrap:anywhere}
+.slide table{display:block;width:100%;max-width:100%;overflow-x:auto}
+.slide svg,.slide img{max-width:100%;height:auto}
+.hero-grid,.grid2,.grid3,.grid4,.mind{min-width:0}
+.crossword{grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,332px);gap:clamp(2px,1vw,4px)}
+.crossword input{width:100%;min-width:0}
+.footer{flex-wrap:wrap}
+@media(max-width:420px){
+  .deck{padding-left:8px;padding-right:8px}
+  .slide{padding:18px 14px}
+  .topbar{gap:6px}
+  .mini-btn{padding:7px 9px;font-size:11px}
+  .brand{font-size:10px}
+  .nav button{padding:10px 13px;font-size:12px}
+  .counter{font-size:11px}
+  .element-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
 </style>
 </head>
 <body>
